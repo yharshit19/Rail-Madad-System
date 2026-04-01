@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block title %}View Complaint - Rail Madad{% endblock %}
+
+{% block content %}
+<div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">Complaint Details</h4>
+        <a href="{{ url_for('user.dashboard') }}" class="btn btn-outline-primary btn-sm">Back to Dashboard</a>
+    </div>
+    <div class="card-body">
+        <div class="mb-3">
+            <h5 class="mb-1">Status:</h5>
+            {% if complaint.status == 'Pending' %}
+                <span class="badge bg-warning text-dark">{{ complaint.status }}</span>
+            {% elif complaint.status == 'In Progress' %}
+                <span class="badge bg-info">{{ complaint.status }}</span>
+            {% elif complaint.status == 'Resolved' %}
+                <span class="badge bg-success">{{ complaint.status }}</span>
+            {% elif complaint.status == 'Rejected' %}
+                <span class="badge bg-danger">{{ complaint.status }}</span>
+            {% else %}
+                <span class="badge bg-secondary">{{ complaint.status }}</span>
+            {% endif %}
+        </div>
+        <div class="mb-3">
+            <h5 class="mb-1">Title:</h5>
+            <p>{{ complaint.title }}</p>
+        </div>
+        <div class="mb-3">
+            <h5 class="mb-1">Category:</h5>
+            <p>{{ complaint.category }}</p>
+        </div>
+        {% if complaint.train_no %}
+        <div class="mb-3">
+            <h5 class="mb-1">Train Number:</h5>
+            <p>{{ complaint.train_no }}</p>
+        </div>
+        {% endif %}
+        {% if complaint.pnr_no %}
+        <div class="mb-3">
+            <h5 class="mb-1">PNR Number:</h5>
+            <p>{{ complaint.pnr_no }}</p>
+        </div>
+        {% endif %}
+        <div class="mb-3">
+            <h5 class="mb-1">Description:</h5>
+            <p>{{ complaint.description }}</p>
+        </div>
+        {% if complaint.image_path %}
+        <div class="mb-3">
+            <h5 class="mb-1">Attached Image:</h5>
+            <img src="{{ url_for('static', filename=complaint.image_path.replace('static/', '', 1)) }}" class="img-fluid rounded shadow-sm" style="max-width: 100%; max-height: 400px;" alt="Complaint Image">
+        </div>
+        {% endif %}
+        <div class="mb-3">
+            <h5 class="mb-1">Submitted on:</h5>
+            <p>{{ complaint.timestamp.strftime('%d-%m-%Y %H:%M') }}</p>
+        </div>
+    </div>
+</div>
+
+{% if complaint.comments %}
+<div class="card">
+    <div class="card-header">
+        <h4 class="mb-0">Updates</h4>
+    </div>
+    <div class="card-body">
+        <div class="list-group">
+            {% for comment in complaint.comments|sort(attribute='timestamp', reverse=true) %}
+            <div class="list-group-item">
+                <div class="d-flex w-100 justify-content-between">
+                    <h5 class="mb-1">Admin Response</h5>
+                    <small>{{ comment.timestamp.strftime('%d-%m-%Y %H:%M') }}</small>
+                </div>
+                <p class="mb-1">{{ comment.text }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %} 

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" fill="none">
+  <g clip-path="url(#clip0_1_2)">
+    <!-- Background elements -->
+    <path d="M700 400C750 350 780 250 750 150C720 50 650 20 550 50C450 80 370 150 300 200C230 250 180 280 130 300C80 320 30 330 20 380C10 430 40 480 100 490C160 500 210 480 300 450C390 420 480 400 550 380C620 360 650 450 700 400Z" fill="#E8F0FE"/>
+    
+    <!-- Train track -->
+    <path d="M50 420H750" stroke="#333" stroke-width="10"/>
+    <path d="M50 420H750" stroke="#333" stroke-width="10" stroke-dasharray="20 20"/>
+    
+    <!-- Train body -->
+    <rect x="200" y="320" width="400" height="80" rx="20" fill="#0D6EFD"/>
+    <rect x="220" y="350" width="360" height="50" rx="10" fill="#0D6EFD"/>
+    
+    <!-- Train windows -->
+    <rect x="240" y="330" width="40" height="40" rx="5" fill="#E8F0FE"/>
+    <rect x="300" y="330" width="40" height="40" rx="5" fill="#E8F0FE"/>
+    <rect x="360" y="330" width="40" height="40" rx="5" fill="#E8F0FE"/>
+    <rect x="420" y="330" width="40" height="40" rx="5" fill="#E8F0FE"/>
+    <rect x="480" y="330" width="40" height="40" rx="5" fill="#E8F0FE"/>
+    <rect x="540" y="330" width="40" height="40" rx="5" fill="#E8F0FE"/>
+    
+    <!-- Train front -->
+    <path d="M600 350H630C641.046 350 650 358.954 650 370V400H600V350Z" fill="#0D6EFD"/>
+    <rect x="630" y="360" width="20" height="15" fill="#E8F0FE"/>
+    
+    <!-- Train wheels -->
+    <circle cx="240" cy="420" r="20" fill="#333"/>
+    <circle cx="240" cy="420" r="10" fill="#666"/>
+    <circle cx="320" cy="420" r="20" fill="#333"/>
+    <circle cx="320" cy="420" r="10" fill="#666"/>
+    <circle cx="480" cy="420" r="20" fill="#333"/>
+    <circle cx="480" cy="420" r="10" fill="#666"/>
+    <circle cx="560" cy="420" r="20" fill="#333"/>
+    <circle cx="560" cy="420" r="10" fill="#666"/>
+    
+    <!-- Person with mobile -->
+    <circle cx="450" cy="200" r="35" fill="#0D6EFD"/>
+    <circle cx="450" cy="150" r="25" fill="#0D6EFD"/>
+    <rect x="430" y="240" width="40" height="60" rx="5" fill="#0D6EFD"/>
+    <rect x="420" y="220" width="60" height="30" rx="10" fill="#0D6EFD"/>
+    <rect x="445" y="190" width="40" height="8" rx="4" transform="rotate(45 445 190)" fill="#0D6EFD"/>
+    
+    <!-- Mobile device -->
+    <rect x="485" y="220" width="30" height="50" rx="5" fill="#333"/>
+    <rect x="490" y="225" width="20" height="30" rx="2" fill="#E8F0FE"/>
+    <circle cx="500" cy="265" r="3" fill="#E8F0FE"/>
+    
+    <!-- Check mark and feedback elements -->
+    <circle cx="620" cy="150" r="30" fill="#0D6EFD" fill-opacity="0.3"/>
+    <path d="M605 150L615 160L635 140" stroke="#0D6EFD" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <circle cx="180" cy="180" r="20" fill="#0D6EFD" fill-opacity="0.3"/>
+    <path d="M170 180L177 187L190 173" stroke="#0D6EFD" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <circle cx="650" cy="250" r="25" fill="#0D6EFD" fill-opacity="0.3"/>
+    <path d="M637 250L647 260L662 245" stroke="#0D6EFD" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <defs>
+    <clipPath id="clip0_1_2">
+      <rect width="800" height="500" fill="white"/>
+    </clipPath>
+  </defs>
+</svg> 

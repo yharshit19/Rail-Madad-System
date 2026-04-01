@@ -1,0 +1,209 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard - Rail Madad{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-speedometer2 me-2"></i>Admin Dashboard</h2>
+
+<div class="row mb-4">
+    {% set pending_count = complaints|selectattr('status', 'equalto', 'Pending')|list|length %}
+    {% set in_progress_count = complaints|selectattr('status', 'equalto', 'In Progress')|list|length %}
+    {% set resolved_count = complaints|selectattr('status', 'equalto', 'Resolved')|list|length %}
+    {% set rejected_count = complaints|selectattr('status', 'equalto', 'Rejected')|list|length %}
+    {% set total_count = complaints|length %}
+    
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="card h-100 shadow-sm border-primary">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="p-2 rounded-circle me-3" style="background-color: rgba(13, 110, 253, 0.2)">
+                        <i class="bi bi-clipboard-data text-primary" style="font-size: 1.5rem;"></i>
+                    </div>
+                    <h5 class="mb-0">Total</h5>
+                </div>
+                <h2 class="mb-0">{{ total_count }}</h2>
+                <small class="text-muted">complaint{{ 's' if total_count != 1 else '' }}</small>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="card h-100 shadow-sm border-warning">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="p-2 rounded-circle me-3" style="background-color: rgba(255, 193, 7, 0.2)">
+                        <i class="bi bi-hourglass text-warning" style="font-size: 1.5rem;"></i>
+                    </div>
+                    <h5 class="mb-0">Pending</h5>
+                </div>
+                <h2 class="mb-0">{{ pending_count }}</h2>
+                <small class="text-muted">complaint{{ 's' if pending_count != 1 else '' }}</small>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="card h-100 shadow-sm border-info">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="p-2 rounded-circle me-3" style="background-color: rgba(13, 202, 240, 0.2)">
+                        <i class="bi bi-arrow-clockwise text-info" style="font-size: 1.5rem;"></i>
+                    </div>
+                    <h5 class="mb-0">In Progress</h5>
+                </div>
+                <h2 class="mb-0">{{ in_progress_count }}</h2>
+                <small class="text-muted">complaint{{ 's' if in_progress_count != 1 else '' }}</small>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="card h-100 shadow-sm border-success">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="p-2 rounded-circle me-3" style="background-color: rgba(25, 135, 84, 0.2)">
+                        <i class="bi bi-check-circle text-success" style="font-size: 1.5rem;"></i>
+                    </div>
+                    <h5 class="mb-0">Resolved</h5>
+                </div>
+                <h2 class="mb-0">{{ resolved_count }}</h2>
+                <small class="text-muted">complaint{{ 's' if resolved_count != 1 else '' }}</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-dark text-white">
+        <h5 class="mb-0"><i class="bi bi-funnel me-2"></i>Filter Complaints</h5>
+    </div>
+    <div class="card-body">
+        <form method="GET" action="{{ url_for('admin.dashboard') }}" class="row g-3">
+            <div class="col-md-5">
+                <label for="category" class="form-label">Category</label>
+                <select class="form-select" id="category" name="category">
+                    <option value="">All Categories</option>
+                    {% for category in categories %}
+                        <option value="{{ category }}" {% if selected_category == category %}selected{% endif %}>{{ category }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-5">
+                <label for="status" class="form-label">Status</label>
+                <select class="form-select" id="status" name="status">
+                    <option value="">All Statuses</option>
+                    {% for status in status_types %}
+                        <option value="{{ status }}" {% if selected_status == status %}selected{% endif %}>{{ status }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-dark w-100">
+                    <i class="bi bi-filter me-1"></i> Filter
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-light d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="bi bi-list-ul me-2"></i>Complaints</h5>
+        {% if complaints %}
+        <div class="input-group" style="max-width: 300px;">
+            <input type="text" id="searchInput" class="form-control" placeholder="Search complaints...">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+        </div>
+        {% endif %}
+    </div>
+    <div class="card-body">
+        {% if complaints %}
+            <div class="table-responsive">
+                <table class="table table-hover" id="complaintsTable">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Train No.</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>User</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for complaint in complaints %}
+                        <tr>
+                            <td>{{ complaint.title }}</td>
+                            <td><span class="badge bg-secondary">{{ complaint.category }}</span></td>
+                            <td>{% if complaint.train_no %}{{ complaint.train_no }}{% else %}-{% endif %}</td>
+                            <td>
+                                {% if complaint.status == 'Pending' %}
+                                    <span class="badge bg-warning text-dark">{{ complaint.status }}</span>
+                                {% elif complaint.status == 'In Progress' %}
+                                    <span class="badge bg-info">{{ complaint.status }}</span>
+                                {% elif complaint.status == 'Resolved' %}
+                                    <span class="badge bg-success">{{ complaint.status }}</span>
+                                {% elif complaint.status == 'Rejected' %}
+                                    <span class="badge bg-danger">{{ complaint.status }}</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">{{ complaint.status }}</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ complaint.timestamp.strftime('%d-%m-%Y %H:%M') }}</td>
+                            <td>{{ complaint.user_id[:8] }}...</td>
+                            <td>
+                                <a href="{{ url_for('admin.view_complaint', complaint_id=complaint.id) }}" class="btn btn-sm btn-primary">
+                                    <i class="bi bi-gear-fill"></i> Manage
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-5">
+                <i class="bi bi-inbox text-muted" style="font-size: 3rem;"></i>
+                <h4 class="mt-3">No Complaints Found</h4>
+                <p class="text-muted">No complaints match your selected filters.</p>
+                <a href="{{ url_for('admin.dashboard') }}" class="btn btn-primary mt-2">
+                    <i class="bi bi-arrow-repeat me-1"></i> Reset Filters
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if complaints %}
+<script>
+    // Simple table search functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchInput = document.getElementById('searchInput');
+        const table = document.getElementById('complaintsTable');
+        const rows = table.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+        
+        searchInput.addEventListener('keyup', function() {
+            const query = searchInput.value.toLowerCase();
+            
+            for (let i = 0; i < rows.length; i++) {
+                const cells = rows[i].getElementsByTagName('td');
+                let found = false;
+                
+                for (let j = 0; j < cells.length; j++) {
+                    const cellText = cells[j].innerText.toLowerCase();
+                    if (cellText.indexOf(query) > -1) {
+                        found = true;
+                        break;
+                    }
+                }
+                
+                rows[i].style.display = found ? '' : 'none';
+            }
+        });
+    });
+</script>
+{% endif %}
+{% endblock %} 

@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}Submit New Complaint - Rail Madad{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="bi bi-pencil-square me-2"></i>Submit New Complaint</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('complaint.new') }}" enctype="multipart/form-data">
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label for="title" class="form-label">Complaint Title <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="title" name="title" placeholder="Brief title describing your complaint" required>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="category" class="form-label">Category <span class="text-danger">*</span></label>
+                            <select class="form-select" id="category" name="category" required>
+                                <option value="">Select a category</option>
+                                {% for category in categories %}
+                                    <option value="{{ category }}">{{ category }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="train_no" class="form-label">Train Number</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-train-front"></i></span>
+                                <input type="text" class="form-control" id="train_no" name="train_no" placeholder="e.g., 12345">
+                            </div>
+                            <small class="text-muted">Enter the train number relevant to your complaint</small>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="pnr_no" class="form-label">PNR Number</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-ticket-perforated"></i></span>
+                                <input type="text" class="form-control" id="pnr_no" name="pnr_no" placeholder="10-digit PNR number">
+                            </div>
+                            <small class="text-muted">Enter your PNR number if applicable</small>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="image" class="form-label">Upload Image</label>
+                            <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                            <small class="text-muted">Upload a photo related to your complaint (JPG, PNG, or GIF)</small>
+                        </div>
+                        
+                        <div class="col-md-12 mb-3">
+                            <label for="description" class="form-label">Description <span class="text-danger">*</span></label>
+                            <textarea class="form-control" id="description" name="description" rows="5" placeholder="Please provide detailed information about your complaint..." required></textarea>
+                            <small class="text-muted">Include specific details like date, time, location, etc. to help us address your complaint better.</small>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{{ url_for('user.dashboard') }}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-1"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-send me-1"></i> Submit Complaint
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Preview image before upload
+    document.getElementById('image').addEventListener('change', function(event) {
+        var reader = new FileReader();
+        reader.onload = function() {
+            var output = document.createElement('img');
+            output.src = reader.result;
+            output.className = 'img-preview mt-2';
+            output.style.maxHeight = '200px';
+            
+            var previewContainer = document.getElementById('image').parentNode;
+            var existingPreview = previewContainer.querySelector('.img-preview');
+            
+            if (existingPreview) {
+                previewContainer.removeChild(existingPreview);
+            }
+            
+            previewContainer.appendChild(output);
+        }
+        reader.readAsDataURL(event.target.files[0]);
+    });
+</script>
+{% endblock %} 

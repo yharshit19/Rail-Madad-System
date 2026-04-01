@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="hero-section shadow-sm mb-5">
+    <div class="row align-items-center">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+            <h1 class="display-4 fw-bold mb-3">Welcome to <span class="text-primary">Rail Madad</span></h1>
+            <p class="lead mb-4">A modern platform for submitting and tracking railway service complaints with ease and efficiency.</p>
+            <p class="mb-4">Submit your complaints about railway services and track their status in real-time. We're here to make your journey better.</p>
+            {% if not current_user.is_authenticated %}
+                <div class="mt-4">
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg me-2 px-4 shadow-sm">
+                        <i class="bi bi-person-plus-fill me-2"></i>Register Now
+                    </a>
+                    <a href="{{ url_for('auth.login') }}" class="btn btn-outline-primary btn-lg px-4">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Login
+                    </a>
+                </div>
+            {% else %}
+                <div class="mt-4">
+                    <a href="{{ url_for('user.dashboard') if not current_user.is_admin() else url_for('admin.dashboard') }}" class="btn btn-primary btn-lg px-4 shadow-sm">
+                        <i class="bi bi-speedometer2 me-2"></i>Go to Dashboard
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+        <div class="col-lg-6 text-center">
+            <img src="{{ url_for('static', filename='img/hero-image.svg') }}" alt="Rail Madad" class="img-fluid" style="max-height: 400px;">
+        </div>
+    </div>
+</div>
+
+<h2 class="text-center mb-4 fw-bold">How We Help You</h2>
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card feature-card h-100 text-center">
+            <div class="card-body">
+                <div class="feature-icon">
+                    <i class="bi bi-pencil-square"></i>
+                </div>
+                <h4 class="card-title">Register Complaints</h4>
+                <p class="card-text">Submit detailed complaints about railway services with train numbers, PNR details, and photo evidence.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card feature-card h-100 text-center">
+            <div class="card-body">
+                <div class="feature-icon">
+                    <i class="bi bi-search"></i>
+                </div>
+                <h4 class="card-title">Track Progress</h4>
+                <p class="card-text">Monitor the status of your complaints in real-time through your personalized dashboard.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card feature-card h-100 text-center">
+            <div class="card-body">
+                <div class="feature-icon">
+                    <i class="bi bi-chat-left-text"></i>
+                </div>
+                <h4 class="card-title">Get Updates</h4>
+                <p class="card-text">Receive timely updates and feedback from railway authorities on your submitted complaints.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row align-items-center bg-light p-4 rounded-3 shadow-sm mb-5">
+    <div class="col-md-7">
+        <h3 class="fw-bold mb-3">Why Choose Rail Madad?</h3>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item bg-transparent border-0 ps-0">
+                <i class="bi bi-check-circle-fill text-primary me-2"></i>
+                <strong>Easy Submission</strong> - Simple forms to register your complaints
+            </li>
+            <li class="list-group-item bg-transparent border-0 ps-0">
+                <i class="bi bi-check-circle-fill text-primary me-2"></i>
+                <strong>Real-time Tracking</strong> - Monitor status updates as they happen
+            </li>
+            <li class="list-group-item bg-transparent border-0 ps-0">
+                <i class="bi bi-check-circle-fill text-primary me-2"></i>
+                <strong>Photo Evidence</strong> - Upload images to support your complaint
+            </li>
+            <li class="list-group-item bg-transparent border-0 ps-0">
+                <i class="bi bi-check-circle-fill text-primary me-2"></i>
+                <strong>Secure System</strong> - Your information is safe with us
+            </li>
+        </ul>
+    </div>
+    <div class="col-md-5 text-center mt-4 mt-md-0">
+        <div class="rounded-circle bg-primary p-4 d-inline-block shadow">
+            <i class="bi bi-shield-check text-white" style="font-size: 6rem;"></i>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block styles %}
+<style>
+    .hero-section {
+        background-color: white;
+        border-radius: 1rem;
+        padding: 3rem 2rem;
+        margin-top: 1rem;
+    }
+    
+    @media (max-width: 768px) {
+        .hero-section {
+            padding: 2rem 1rem;
+        }
+    }
+</style>
+{% endblock %} 

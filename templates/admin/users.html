@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Users Management - Rail Madad{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Users Management</h2>
+    <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline-primary">Back to Dashboard</a>
+</div>
+
+{% if users %}
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.name }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>
+                        {% if user.role == 'admin' %}
+                            <span class="badge bg-danger">{{ user.role }}</span>
+                        {% else %}
+                            <span class="badge bg-primary">{{ user.role }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        <p>No users found in the system.</p>
+    </div>
+{% endif %}
+{% endblock %} 
